@@ -4,6 +4,7 @@
 !.env.example
 
 # Logos e customizacoes
+customizations/logo.*
 static/img/logo.*
 !static/img/README.md
 

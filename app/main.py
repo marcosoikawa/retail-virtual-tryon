@@ -14,13 +14,14 @@ from typing import AsyncIterator
 
 from fastapi import Depends, FastAPI, File, Form, HTTPException, Request, UploadFile, status
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse, Response
+from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
 from . import __version__
 from .config import (
     IMAGE_MODEL_CHOICES,
+    LOGO_CANDIDATES,
     ConfigurationError,
     Settings,
     close_credential,
@@ -329,6 +330,14 @@ async def _image_error_handler(_: Request, exc: ImageValidationError) -> JSONRes
 # ---------------------------------------------------------------------------
 # Paginas
 # ---------------------------------------------------------------------------
+
+
+@app.get("/customizations/{filename}")
+async def serve_logo(filename: str, settings: Settings = Depends(get_app_settings)) -> Response:
+    path = settings.customizations_dir / filename
+    if filename not in LOGO_CANDIDATES or not path.is_file():
+        raise HTTPException(status_code=404, detail="Logo nao encontrado.")
+    return FileResponse(path)
 
 
 @app.get("/")

@@ -211,6 +211,10 @@ class Settings(BaseSettings):
         return BASE_DIR / "static"
 
     @property
+    def customizations_dir(self) -> Path:
+        return BASE_DIR / "customizations"
+
+    @property
     def templates_dir(self) -> Path:
         return Path(__file__).resolve().parent / "templates"
 
@@ -232,10 +236,15 @@ class Settings(BaseSettings):
         return bool(self.azure_openai_endpoint)
 
     def logo_url(self) -> str | None:
-        """Primeiro logo encontrado em static/img, na ordem de preferencia."""
-        for candidate in LOGO_CANDIDATES:
-            if (self.static_dir / "img" / candidate).is_file():
-                return f"/static/img/{candidate}"
+        """Busca logos em customizations antes de usar static/img."""
+        locations = (
+            (self.customizations_dir, "/customizations"),
+            (self.static_dir / "img", "/static/img"),
+        )
+        for directory, url_prefix in locations:
+            for candidate in LOGO_CANDIDATES:
+                if (directory / candidate).is_file():
+                    return f"{url_prefix}/{candidate}"
         return None
 
     def require_endpoint(self) -> str:

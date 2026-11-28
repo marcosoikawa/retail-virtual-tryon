@@ -1,16 +1,22 @@
 # Logo do cliente
 
-Coloque aqui o logo do cliente com o nome `logo.svg` (ou `.png`).
+Coloque o logo do cliente em `customizations/`, na raiz do projeto, com o nome
+`logo.svg`, `logo.png`, `logo.jpg` ou `logo.webp`.
+Essa pasta tem prioridade sobre os arquivos deste diretório.
 **Altura recomendada: 64px, fundo transparente.**
 
 ## Ordem de busca
 
-A aplicação procura os arquivos abaixo no boot e usa o **primeiro que existir**:
+A aplicação procura o logo a cada carregamento da página e usa o **primeiro que existir**:
 
-1. `logo.svg`
-2. `logo.png`
-3. `logo.jpg`
-4. `logo.webp`
+1. `customizations/logo.svg`
+2. `customizations/logo.png`
+3. `customizations/logo.jpg`
+4. `customizations/logo.webp`
+5. `static/img/logo.svg`
+6. `static/img/logo.png`
+7. `static/img/logo.jpg`
+8. `static/img/logo.webp`
 
 Se nenhum arquivo existir, o header exibe um wordmark textual elegante com o valor de
 `BRAND_NAME` — a página continua íntegra, sem imagem quebrada.
@@ -22,5 +28,5 @@ Se nenhum arquivo existir, o header exibe um wordmark textual elegante com o val
 - Largura máxima renderizada: 200px (o excesso é ajustado com `object-fit: contain`).
 - Ajuste `BRAND_NAME` e `BRAND_ACCENT_COLOR` no `.env` para casar com a identidade visual.
 
-> O arquivo `logo.svg` presente neste diretório é apenas um placeholder neutro.
-> Substitua-o pelo arquivo do cliente — nenhuma alteração de código é necessária.
+> Os logos deste diretório continuam funcionando como alternativa quando
+> nenhum logo existir em `customizations/`.

@@ -57,6 +57,12 @@ recurso Azure OpenAI. Anote o **endpoint** em *Keys and Endpoint*
   [disponibilidade regional oficial](https://learn.microsoft.com/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability)
   antes de criar o recurso.
 
+A data `2026-04-21` é a **versão do modelo**, não a versão da API REST.
+Para o cliente `AsyncAzureOpenAI` usado neste projeto, mantenha
+`AZURE_OPENAI_API_VERSION=2025-04-01-preview` no `.env`, conforme a
+[referência da API de imagens](https://learn.microsoft.com/azure/foundry/openai/reference-preview).
+Reinicie a aplicação após alterar o `.env`.
+
 ---
 
 ## Configurando a autenticação
@@ -118,9 +124,14 @@ Verifique a configuração em <http://127.0.0.1:8000/api/health>:
 
 ## Trocando o logo do cliente
 
-Coloque o arquivo em `static/img/` com o nome `logo.svg` (ou `.png`, `.jpg`, `.webp`).
-A aplicação procura nessa ordem e usa o primeiro que existir — **sem alterar código**.
-Sem nenhum arquivo, o header exibe um wordmark textual baseado em `BRAND_NAME`.
+Coloque o arquivo em `customizations/`, na raiz do projeto, com o nome `logo.svg`,
+`logo.png`, `logo.jpg` ou `logo.webp`. A aplicação procura nessa ordem e dá prioridade
+a essa pasta — **sem alterar código**.
+Se nenhum logo existir ali, a busca anterior em `static/img/` continua funcionando
+com os mesmos nomes e a mesma ordem.
+Sem nenhum logo, o header exibe um wordmark textual baseado em `BRAND_NAME`.
+
+Os logos são arquivos locais, ignorados pelo Git; configure-os em cada ambiente.
 
 No arquivo `.env`, altere estas variáveis para personalizar a interface:
 
